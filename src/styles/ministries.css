@@ -1,0 +1,18 @@
+.hover-img {
+  --s: 250px; /* image size */
+  --b: 8px; /* border thickness */
+  --g: 14px; /* gap */
+  --c: #f6b83e; /* border color */
+
+  width: var(--s);
+  aspect-ratio: 1;
+  outline: calc(var(--s) / 2) solid #0009;
+  outline-offset: calc(var(--s) / -2);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hover-img:hover {
+  outline: var(--b) solid var(--c);
+  outline-offset: var(--g);
+}

@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Reset + Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hero Zoom Animation */
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+.animate-zoomIn {
+  animation: zoomIn 12s ease-in-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fadeWhite {
+  0% {
+    color: white;
+    opacity: 1;
+  }
+  50% {
+    color: transparent;
+    opacity: 0;
+  }
+  100% {
+    color: white;
+    opacity: 1;
+  }
+}
+
+.navbar {
+  width: 100%;
+  padding: 0.75rem 2rem; /* Slightly reduced padding */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  position: relative;
+  z-index: 50;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1rem; /* Reduce from 1.5rem */
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.nav-text {
+  color: white;
+  transition: color 0.3s ease-in-out;
+}
+
+/* Expanding white background */
+.nav-bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  transform-origin: center;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.05); /* soft transparent */
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  z-index: 0;
+  border-radius: 2px;
+}
+
+/* Support for active nav item effect */
+.nav-bg.scale-110 {
+  transform: translateX(-50%) scale(1.2);
+  opacity: 0.6;
+}
+
+/* Top and bottom borders */
+.nav-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.nav-border.before\:scale-x-100::before,
+.nav-border.after\:scale-x-100::after {
+  transform: scaleX(1);
+}
+
+.nav-border::before,
+.nav-border::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  left: 0;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav-border::before {
+  top: 0;
+  transform-origin: left;
+}
+
+.nav-border::after {
+  bottom: 0;
+  transform-origin: right;
+}
+
+.nav-link:hover .nav-border::before,
+.nav-link:hover .nav-border::after {
+  transform: scaleX(1);
+}
+
+/* Hover interaction */
+.nav-link:hover .nav-bg {
+  transform: translateX(-50%) scale(1.2);
+  opacity: 0.6;
+}
+
+.nav-link:hover .nav-border {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.nav-link:hover .nav-text {
+  animation: fadeWhite 0.5s ease-in-out;
+}
+
+.nav-link:focus .nav-text,
+.nav-link:active .nav-text,
+.nav-link:hover .nav-text {
+  color: white;
+  opacity: 1;
+  transition: opacity 0.4s ease-out;
+}
+
+.holographic-card {
+  width: 140px; /* Adjust to fit your logo */
+  height: 140px;
+  background: #000000, 0.1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  transition: all 0.5s ease;
+}
+
+.holographic-card img {
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  position: relative;
+}
+
+.holographic-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    0deg,
+    transparent,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3)
+  );
+  transform: rotate(-45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.holographic-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.holographic-card:hover::before {
+  opacity: 1;
+  transform: rotate(-45deg) translateY(100%);
+}
+
+/* Tailwind custom styles */
+.before-style::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  z-index: 0;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  border-radius: 9999px;
+}
+
+.group:hover .before-style::before {
+  transform: translateY(0);
+}
